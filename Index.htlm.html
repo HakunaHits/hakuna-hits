@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hakuna Hits — Démo privée</title>
+<style>
+:root{
+ --bg:#0e1014;--panel:#171a20;--panel2:#22262f;--text:#f7f1e7;--muted:#a9adb7;
+ --gold:#d8aa4d;--gold2:#f0d28b;--line:#303640;--ok:#70c18d;--bad:#df7373;
+}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% -10%,#302817 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0e1014ed;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto;padding:14px 16px}.brand{display:flex;align-items:center;gap:11px}.mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--gold2),#8d5f17);font-size:25px}
+h1{font-size:19px;margin:0}.tag{font-size:12px;color:var(--muted)}
+main{max-width:1050px;margin:auto;padding:18px 16px 40px}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}.tab{border:1px solid var(--line);background:#1b1e25;color:#ddd;padding:10px 14px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}.tab.active{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:390px 1fr;gap:16px}
+.panel{background:linear-gradient(180deg,var(--panel),#121419);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 35px #0005}
+h2{font-size:16px;margin:0 0 12px}.camera{min-height:290px;border:1px dashed #7b6238;border-radius:16px;background:#0d0f13;display:grid;place-items:center;text-align:center;padding:12px;overflow:hidden}
+.camera img{width:100%;height:330px;object-fit:contain}.camicon{font-size:52px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn,.filebtn{border:0;border-radius:11px;padding:11px 14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17120a}.secondary{background:#252a34;color:#eee;border:1px solid #363d49}.danger{background:#43232a;color:#ffc2c8}
+.filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.status{margin-top:11px;padding:10px 12px;border-radius:10px;background:#11151b;border-left:3px solid #6faef8;color:#d4d7dd;font-size:13px;line-height:1.45}.status.ok{border-color:var(--ok)}.status.err{border-color:var(--bad)}
+.demo{padding:10px 12px;border:1px solid #6c5735;border-radius:11px;background:#1a1711;color:#e8d8ae;font-size:12px;line-height:1.45;margin-bottom:12px}
+.result{display:none}.result.show{display:block}.empty{text-align:center;color:var(--muted);padding:55px 10px}
+.hero{display:flex;gap:14px}.hero img{width:130px;height:185px;object-fit:contain;border-radius:10px;background:#0b0d10;border:1px solid var(--line)}
+.big{font-size:23px;font-weight:900}.muted{color:var(--muted)}.chip{display:inline-block;background:#282d37;border-radius:999px;padding:5px 8px;font-size:11px;margin:6px 5px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.metric{background:#0f1115;border:1px solid var(--line);border-radius:12px;padding:11px}.metric b{display:block;color:var(--gold2);font-size:20px}.metric span{font-size:11px;color:var(--muted)}
+.sales{border-top:1px solid var(--line);margin-top:12px}.sale{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #292e37;font-size:12px}.sale b{color:#f2dda8}
+label.small{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
+input[type=text],input[type=number]{width:100%;background:#0f1115;border:1px solid var(--line);color:#fff;border-radius:10px;padding:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.stat{background:#111318;border:1px solid var(--line);border-radius:12px;padding:11px}.stat b{display:block;color:var(--gold2);font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.card{background:#111318;border:1px solid var(--line);border-radius:14px;overflow:hidden}.thumb{height:200px;background:#0b0d10;display:grid;place-items:center;font-size:48px}.thumb img{width:100%;height:100%;object-fit:contain}.meta{padding:10px}.name{font-weight:850}.sub{color:var(--muted);font-size:11px;margin-top:3px}.price{color:var(--gold2);font-weight:850;margin-top:8px}.card .btn{padding:7px 8px;font-size:11px;margin-top:8px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}} @media(max-width:520px){.cards{grid-template-columns:1fr}.metrics,.stats{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column}.hero img{width:100%;height:290px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><div class="mark">🦁</div><div><h1>Hakuna Hits</h1><div class="tag">Démo privée — Scanner • Cote • Collection</div></div></div></header>
+<main>
+<div class="demo"><b>MODE DÉMO :</b> aucune photo n’est envoyée sur Internet. L’identification et les prix sont simulés pour tester le fonctionnement du futur site.</div>
+
+<div class="tabs">
+<button class="tab active" data-page="scan">📸 Scanner</button>
+<button class="tab" data-page="collection">🎴 Ma collection</button>
+</div>
+
+<section id="scan" class="page active">
+<div class="grid">
+<div class="panel">
+<h2>1. Mets une photo</h2>
+<div class="camera">
+<div id="hint"><div class="camicon">📸</div><b>Photo de ta carte</b><div class="tag" style="margin-top:5px">Pour la démo, elle sert juste à afficher ta carte.</div></div>
+<img id="preview" hidden>
+</div>
+<div class="buttons">
+<label class="filebtn primary">📷 Prendre une photo<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
+<label class="filebtn secondary">🖼️ Choisir une photo<input id="galleryInput" type="file" accept="image/*"></label>
+<button id="clearBtn" class="btn secondary">Effacer</button>
+</div>
+<div id="status" class="status">Tu peux charger une vraie photo, ou utiliser directement une carte démo.</div>
+<button id="scanBtn" class="btn primary" style="width:100%;margin-top:10px">🔎 Simuler l’identification</button>
+<button id="demoBtn" class="btn secondary" style="width:100%;margin-top:8px">🎴 Tester sans photo avec une carte démo</button>
+</div>
+
+<div class="panel">
+<h2>2. Résultat simulé</h2>
+<div id="empty" class="empty">Le résultat apparaîtra ici.</div>
+<div id="result" class="result">
+<div class="hero">
+<img id="resultImg">
+<div><div id="cardName" class="big">—</div><div id="cardSet" class="muted">—</div><div id="chips"></div></div>
+</div>
+<div class="metrics">
+<div class="metric"><b id="estimate">—</b><span>Cote estimée</span></div>
+<div class="metric"><b id="lastSale">—</b><span>Dernière vente</span></div>
+<div class="metric"><b id="salesCount">0</b><span>Ventes comparables</span></div>
+</div>
+<label class="small">Prix d’achat (€)</label><input id="purchase" type="number" step=".01" min="0" placeholder="0,00">
+<label class="small">Note</label><input id="note" type="text" placeholder="Ex. tirée en live, je la garde">
+<div class="buttons"><button id="addBtn" class="btn primary">➕ Ajouter à ma collection</button></div>
+<div id="sales" class="sales"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="collection" class="page">
+<div class="panel">
+<h2>Ma collection de test</h2>
+<div class="stats">
+<div class="stat"><b id="count">0</b><span>Cartes</span></div>
+<div class="stat"><b id="totalValue">0 €</b><span>Valeur estimée</span></div>
+<div class="stat"><b id="spent">0 €</b><span>Prix d’achat</span></div>
+<div class="stat"><b id="delta">0 €</b><span>Écart</span></div>
+</div>
+<div class="buttons" style="margin-bottom:12px"><button id="clearCollection" class="btn danger">Vider la collection de test</button></div>
+<div id="cards" class="cards"></div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+let imageData="", current=null;
+
+const demoCards=[
+ {name:"Simba",set:"Topps Chrome Disney 2026",number:"145",variant:"Gold Refractor",serial:"07/50",estimate:86,last:92,sales:[72,79,86,92,95]},
+ {name:"Elsa",set:"Topps Disney Wonder 2025",number:"P-18",variant:"Princess Fractor",serial:"12/25",estimate:138,last:149,sales:[121,130,138,149,154]},
+ {name:"Mickey Mouse",set:"Topps Chrome Disney 2026",number:"1",variant:"Refractor",serial:"",estimate:18,last:21,sales:[15,17,18,21,22]},
+ {name:"Hercules",set:"Topps Disney Wonder 2025",number:"77",variant:"FoilFractor",serial:"1/1",estimate:750,last:750,sales:[750]}
+];
+
+$$(".tab").forEach(b=>b.onclick=()=>show(b.dataset.page));
+function show(id){
+ $$(".tab").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ $$(".page").forEach(x=>x.classList.toggle("active",x.id===id));
+ if(id==="collection")renderCollection();
+}
+function money(n){return new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR"}).format(Number(n||0))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function status(t,k=""){let e=$("#status");e.innerHTML=t;e.className="status "+k}
+function readUrl(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+async function setFile(f){if(!f)return; imageData=await readUrl(f);$("#preview").src=imageData;$("#preview").hidden=false;$("#hint").hidden=true;status("Photo chargée. Lance maintenant la simulation.","ok")}
+$("#cameraInput").onchange=e=>setFile(e.target.files[0]);
+$("#galleryInput").onchange=e=>setFile(e.target.files[0]);
+$("#clearBtn").onclick=()=>{imageData="";current=null;$("#preview").src="";$("#preview").hidden=true;$("#hint").hidden=false;$("#result").classList.remove("show");$("#empty").style.display="block";status("Photo effacée.")};
+
+function randomCard(){return JSON.parse(JSON.stringify(demoCards[Math.floor(Math.random()*demoCards.length)]))}
+function simulate(){
+ current=randomCard();
+ $("#empty").style.display="none";$("#result").classList.add("show");
+ $("#resultImg").src=imageData || svgPlaceholder(current.name);
+ $("#cardName").textContent=current.name;
+ $("#cardSet").textContent=current.set+" • #"+current.number;
+ $("#chips").innerHTML='<span class="chip">'+esc(current.variant)+'</span>'+(current.serial?'<span class="chip">'+esc(current.serial)+'</span>':'')+'<span class="chip">SIMULATION</span>';
+ $("#estimate").textContent=money(current.estimate);
+ $("#lastSale").textContent=money(current.last);
+ $("#salesCount").textContent=current.sales.length;
+ $("#sales").innerHTML=current.sales.map((x,i)=>'<div class="sale"><span>Vente démo '+(i+1)+'</span><b>'+money(x)+'</b></div>').join("");
+ status("Simulation terminée ✅ — les données ci-contre sont fictives.","ok");
+}
+$("#scanBtn").onclick=simulate;
+$("#demoBtn").onclick=simulate;
+
+function svgPlaceholder(name){
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="840"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#322817"/><stop offset="1" stop-color="#111318"/></linearGradient></defs><rect width="100%" height="100%" rx="36" fill="url(#g)"/><rect x="28" y="28" width="544" height="784" rx="28" fill="none" stroke="#d8aa4d" stroke-width="8"/><text x="300" y="380" text-anchor="middle" fill="#f0d28b" font-size="54" font-family="Arial">HAKUNA HITS</text><text x="300" y="455" text-anchor="middle" fill="#ffffff" font-size="34" font-family="Arial">${name}</text><text x="300" y="525" text-anchor="middle" fill="#a9adb7" font-size="24" font-family="Arial">CARTE DÉMO</text></svg>`;
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+
+$("#addBtn").onclick=()=>{
+ if(!current)return;
+ const items=JSON.parse(localStorage.getItem("hakuna_demo_collection")||"[]");
+ items.unshift({...current,id:Date.now()+"_"+Math.random().toString(36).slice(2),image:imageData||svgPlaceholder(current.name),purchase:Number($("#purchase").value||0),note:$("#note").value||""});
+ localStorage.setItem("hakuna_demo_collection",JSON.stringify(items));
+ show("collection");
+};
+$("#clearCollection").onclick=()=>{if(confirm("Vider toute la collection de test ?")){localStorage.removeItem("hakuna_demo_collection");renderCollection()}};
+
+function renderCollection(){
+ const items=JSON.parse(localStorage.getItem("hakuna_demo_collection")||"[]");
+ $("#count").textContent=items.length;
+ const v=items.reduce((a,x)=>a+Number(x.estimate||0),0),s=items.reduce((a,x)=>a+Number(x.purchase||0),0);
+ $("#totalValue").textContent=money(v);$("#spent").textContent=money(s);$("#delta").textContent=money(v-s);
+ $("#cards").innerHTML=items.length?items.map(x=>`<article class="card"><div class="thumb"><img src="${x.image}"></div><div class="meta"><div class="name">${esc(x.name)}</div><div class="sub">${esc(x.set)} • #${esc(x.number)}</div><div class="sub">${esc(x.variant)} ${x.serial?"• "+esc(x.serial):""}</div><div class="price">${money(x.estimate)}</div></div></article>`).join(""):'<div class="empty">Aucune carte dans la collection de test.</div>';
+}
+renderCollection();
+})();
+</script>
+</body>
+</html>
